@@ -11,7 +11,7 @@ resource "aws_vpc" "task1" {
   }
 }
 
-# Associate a second vpc cidr block for k8s Pods
+# Associate second vpc cidr to k8s Pods
 resource "aws_vpc_ipv4_cidr_block_association" "isolated_cidr_association" {
   vpc_id     = aws_vpc.task1.id
   cidr_block = var.isolated_cidr
@@ -19,7 +19,7 @@ resource "aws_vpc_ipv4_cidr_block_association" "isolated_cidr_association" {
 
 # Create Internet Gateway
 resource "aws_internet_gateway" "igw" {
-  vpc_id = aws_vpc.main.id
+  vpc_id = aws_vpc.task1.id
 
   tags = {
     Name        = "${var.environment}-igw"
@@ -66,7 +66,7 @@ resource "aws_subnet" "private" {
 }
 
 # ==========================================
-# ELASTIC IP
+# LB EIP
 # ==========================================
 
 resource "aws_eip" "lb_eip" {
@@ -102,7 +102,7 @@ resource "aws_nat_gateway" "nat" {
 }
 
 # ==========================================
-# ROUTE TABLES & ASSOCIATIONS
+# BIND ROUTE TABLE TO SUBNET
 # ==========================================
 
 resource "aws_route_table" "public" {
@@ -110,7 +110,7 @@ resource "aws_route_table" "public" {
 
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.gw.id
+    gateway_id = aws_internet_gateway.igw.id
   }
 
   tags = {
@@ -124,7 +124,7 @@ resource "aws_route_table" "lb" {
 
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.gw.id
+    gateway_id = aws_internet_gateway.igw.id
   }
 
   tags = {
