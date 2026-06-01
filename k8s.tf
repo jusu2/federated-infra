@@ -1,6 +1,4 @@
-# ==========================================
 # create EKS Cluster
-# ==========================================
 
 locals {
   cluster_name = "${var.environment}-task1-cluster"

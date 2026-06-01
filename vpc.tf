@@ -27,9 +27,7 @@ resource "aws_internet_gateway" "igw" {
   }
 }
 
-# ==========================================
 # Subnet
-# ==========================================
 
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.task1.id
@@ -65,9 +63,8 @@ resource "aws_subnet" "private" {
   }
 }
 
-# ==========================================
-# LB EIP
-# ==========================================
+
+# EIP 
 
 resource "aws_eip" "lb_eip" {
   domain = "vpc"
@@ -78,9 +75,7 @@ resource "aws_eip" "lb_eip" {
   }
 }
 
-# ==========================================
 # NAT GATEWAY
-# ==========================================
 
 resource "aws_eip" "nat_eip" {
   domain = "vpc"
@@ -101,9 +96,7 @@ resource "aws_nat_gateway" "nat" {
   }
 }
 
-# ==========================================
-# BIND ROUTE TABLE TO SUBNET
-# ==========================================
+# ROUTE TABLE
 
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.task1.id
@@ -162,9 +155,7 @@ resource "aws_route_table_association" "private" {
   route_table_id = aws_route_table.private.id
 }
 
-# ==========================================
 # NLB
-# ==========================================
 
 resource "aws_lb" "nlb" {
   name               = "${var.environment}-nlb"
